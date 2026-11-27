@@ -21,13 +21,17 @@ The upper row of sockets is point 1, the lower row point 2.
 
 Output level and waveform depend on the figure, its orientation, Fold and
 modulation, so neither is fixed from shape to shape. Normalization, on by
-default, holds the level at ±5 V.
+default, holds each output at ±5 V with no DC offset.
 
 ## Controls
 
 Buttons choose which field to edit; the encoder changes its value. Drag the
 encoder vertically or use the mouse wheel. The selected field is highlighted on
 the screen.
+
+The upper buttons are FOLD, NEW SHAPE and ROTATE; the lower ones are point 1,
+VIEW and point 2. The centre buttons act at once; the outer ones choose what the
+encoder edits.
 
 | Control | Function |
 |---|---|
@@ -45,7 +49,7 @@ The corresponding fields at the top and bottom of the screen are also clickable.
 |---|---|---|
 | **FREQ** | 0.01–10240 Hz | Laps around the trajectory per second; defaults: point 1 = 0.60 Hz, point 2 = 0.04 Hz |
 | **POS** | 0–99% | Position on the trajectory to which TRIG returns the point; defaults: 0% and 50% |
-| **MOD** | FOLD / FM / AM / RM / PM | Selects the destination of that point’s MOD input |
+| **MOD** | TM / FM / RM / EM / AM / PM | Selects the destination of that point’s MOD input |
 | **DEPTH** | 0–100% | Sets the modulation amount; default: 0% |
 
 As with other Rack knobs, hold **Cmd** (Ctrl on Windows/Linux) while adjusting FREQ
@@ -62,13 +66,7 @@ Changing POS alone does not restart it.
 expands the figure and folds it back through its radial boundary. The X, Y and Z
 waveforms change together because their source geometry changes.
 
-The base Fold setting is shared, but each point adds its own modulation on top
-of it, so at any moment the two points can be folded by different amounts.
-
-Modulation can take Fold below ×1: the geometry contracts to zero and continues
-into a centrally inverted form, where a negative value folds by the same amount
-with the coordinates inverted through the centre. Modulated Fold has a protective
-limit of **−12 to +12**, separate from the base control’s ×1–×5 range.
+Fold is shared by both points and is set by the control only.
 
 **ROTATE** ranges from **×0 to ×20**, with ×1 as the default. A new module starts
 with rotation running. This is a rotation speed multiplier, not an oscillator
@@ -97,23 +95,23 @@ The points are not internally connected to each other’s MOD inputs. To make on
 modulate the other, patch a cable; both directions at once are fine. Any other
 CV or audio source works the same way.
 
-The depth figures below assume a modulation signal of **±5 V**.
+The depth figures below assume a modulation signal of **±5 V**. The MOD input
+accepts up to **±10 V**; anything beyond that is limited.
 
 | Type | Behaviour |
 |---|---|
-| **FOLD** | Adds modulation to Fold; the result can pass through zero. |
+| **TM** | Timbre modulation, as on Buchla oscillators: the MOD signal drives a wavefolder on that point’s outputs. The figure itself is not changed. At 100% depth, +5 V folds the signal up to five times; −5 V inverts it and folds it up to three times. |
 | **FM** | Linear through-zero frequency modulation. At 100% depth, ±5 V produces a deviation of ±4 times the point’s base frequency. |
-| **AM** | Crossfades from the unmodulated signal to multiplication by a unipolar version of the MOD signal. |
 | **RM** | Ring modulation. Crossfades from the unmodulated signal to multiplication by the bipolar MOD signal. At full depth, negative modulation reverses output polarity. |
-| **PM** | Phase modulation. The MOD signal shifts the point's position along the figure instead of its speed. |
+| **EM** | Even-harmonic modulation. DEPTH crossfades from the plain point to its even harmonics multiplied by the MOD signal. In between, positive MOD voltage strengthens the even harmonics and negative voltage weakens them, so a slow modulator sways the timbre; at full depth the result behaves like ring modulation of the even harmonics alone. |
+| **AM** | Crossfades from the unmodulated signal to multiplication by a unipolar version of the MOD signal. |
+| **PM** | Phase modulation. The MOD signal shifts the point’s position along the figure instead of its speed. At 100% depth, ±5 V moves the point ±1.5 laps. |
 
 Through-zero FM can slow a point to a stop and reverse its direction without
-resetting its position. This is independent of through-zero Fold, which inverts
-the geometry rather than the direction of travel.
+resetting its position.
 
-RM can reduce the output level as DEPTH increases. Nothing
-compensates for that automatically: Normalization is measured on the
-unmodulated signal, not on the modulated result.
+Modulation works on one point only: modulating point 1 never changes the
+outputs of point 2, and vice versa.
 
 ## Screen
 
@@ -147,20 +145,22 @@ Selecting an algorithm sets which generator NEW SHAPE will use.
   all.
 * **Centering (no DC offset)** — subtracts each output’s mean so it sits around
   zero.
-* **Normalization (±5 V per axis)** — default. Centres each output and scales it
-  to a ±5 V peak.
+* **Normalization (±5 V per axis)** — scales each output so its peaks sit
+  exactly at ±5 V.
+* **Normalization centered (±5 V, no DC offset)** — default. Scales each output
+  to the same ±5 V swing and then removes its DC offset.
 
 Centering matters when an output drives an audio-rate modulator, where a DC
 component biases the destination. It is not exact: while Fold or rotation move
 quickly, the mean still drifts.
 
-Normalization brings X, Y and Z to the same peak no matter how far the figure
+Normalization brings X, Y and Z to the same level no matter how far the figure
 reaches along each axis. Only the level changes; the waveform and its harmonics
-stay as they are.
+stay as they are. With the centered variant an asymmetric waveform can reach a
+little beyond 5 V on one side.
 
-Two things stay outside it. AM and RM can only pull the level down, so ±5 V
-remains the ceiling as long as the MOD input stays within ±5 V. The CMP, AND and
-XOR settings of Third Wave already produce fixed ±5 V levels and are left alone.
+The CMP, AND and XOR settings of Third Wave already produce fixed ±5 V levels
+and are left alone.
 
 ### Third Wave
 
