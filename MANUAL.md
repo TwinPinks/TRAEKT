@@ -49,7 +49,7 @@ The corresponding fields at the top and bottom of the screen are also clickable.
 |---|---|---|
 | **FREQ** | 0.01–10240 Hz | Laps around the trajectory per second; defaults: point 1 = 0.60 Hz, point 2 = 0.04 Hz |
 | **POS** | 0–99% | Position on the trajectory to which TRIG returns the point; defaults: 0% and 50% |
-| **MOD** | TM / FM / RM / EM / AM / PM | Selects the destination of that point’s MOD input |
+| **MOD** | TM / FM / XM / RM / EM / AM / PM | Selects the destination of that point’s MOD input |
 | **DEPTH** | 0–100% | Sets the modulation amount; default: 0% |
 
 As with other Rack knobs, hold **Cmd** (Ctrl on Windows/Linux) while adjusting FREQ
@@ -101,7 +101,8 @@ accepts up to **±10 V**; anything beyond that is limited.
 | Type | Behaviour |
 |---|---|
 | **TM** | Timbre modulation, as on Buchla oscillators: the MOD signal drives a wavefolder on that point’s outputs. The figure itself is not changed. At 100% depth, +5 V folds the signal up to five times; −5 V inverts it and folds it up to three times. |
-| **FM** | Linear through-zero frequency modulation. At 100% depth, ±5 V produces a deviation of ±4 times the point’s base frequency. |
+| **FM** | Linear through-zero frequency modulation. At 100% depth, ±5 V produces a deviation of ±10 times the point’s base frequency. |
+| **XM** | Ring modulation by the rectified MOD signal, with the carrier removed. The sidebands sit at even multiples of the modulator frequency, so XM is an octave higher and denser than RM. DEPTH crossfades from the unmodulated signal to the full effect. |
 | **RM** | Ring modulation. Crossfades from the unmodulated signal to multiplication by the bipolar MOD signal. At full depth, negative modulation reverses output polarity. |
 | **EM** | Even-harmonic modulation. DEPTH crossfades from the plain point to its even harmonics multiplied by the MOD signal. In between, positive MOD voltage strengthens the even harmonics and negative voltage weakens them, so a slow modulator sways the timbre; at full depth the result behaves like ring modulation of the even harmonics alone. |
 | **AM** | Crossfades from the unmodulated signal to multiplication by a unipolar version of the MOD signal. |
