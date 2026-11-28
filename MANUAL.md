@@ -35,7 +35,7 @@ encoder edits.
 
 | Control | Function |
 |---|---|
-| **NEW SHAPE** | Generates another figure using the selected Shape Algo |
+| **NEW SHAPE** | Generates another figure using the selected Shape Algorithms setting |
 | **VIEW** | Switches between Space and Waves |
 | **ROTATE** | Selects the rotation speed field; pressing it again starts or stops automatic rotation |
 | **Point 1 / Point 2 buttons** | Select a point; repeated presses cycle through FREQ, POS, MOD and DEPTH |
