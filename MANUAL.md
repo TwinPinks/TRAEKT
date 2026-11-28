@@ -130,7 +130,7 @@ refresh rate.
 
 ## Menu (right-click)
 
-### Shape Algo
+### Shape Algorithms
 
 * **Harmonic** — curves built from combinations of harmonics.
 * **Lissajous** — sinusoidal motion along the three axes.
@@ -139,29 +139,6 @@ refresh rate.
 * **Chaos Capture** — a captured section of chaotic motion formed into a closed path.
 
 Selecting an algorithm sets which generator NEW SHAPE will use.
-
-### Output
-
-* **Off (raw projection)** — keeps the raw projected coordinates, DC offset and
-  all.
-* **Centering (no DC offset)** — subtracts each output’s mean so it sits around
-  zero.
-* **Normalization (±5 V per axis)** — scales each output so its peaks sit
-  exactly at ±5 V.
-* **Normalization centered (±5 V, no DC offset)** — default. Scales each output
-  to the same ±5 V swing and then removes its DC offset.
-
-Centering matters when an output drives an audio-rate modulator, where a DC
-component biases the destination. It is not exact: while Fold or rotation move
-quickly, the mean still drifts.
-
-Normalization brings X, Y and Z to the same level no matter how far the figure
-reaches along each axis. Only the level changes; the waveform and its harmonics
-stay as they are. With the centered variant an asymmetric waveform can reach a
-little beyond 5 V on one side.
-
-The CMP, AND and XOR settings of Third Wave already produce fixed ±5 V levels
-and are left alone.
 
 ### Third Wave
 
@@ -177,6 +154,26 @@ This setting affects both Z output sockets. X and Y remain unchanged.
 | **CMP** | Positive when X ≥ Y; negative otherwise |
 | **AND** | Positive when both X and Y are positive; negative otherwise |
 | **XOR** | Positive when exactly one of X and Y is positive; negative otherwise |
+
+### Axes
+
+* **Raw** — keeps the raw projected coordinates, DC offset and all.
+* **Raw, DC removed** — subtracts each output’s mean so it sits around zero.
+* **Normalized (±5 V)** — scales each output so its peaks sit exactly at ±5 V.
+* **Normalized, DC removed** — default. Scales each output to the same ±5 V
+  swing and then removes its DC offset.
+
+Removing DC matters when an output drives an audio-rate modulator, where a DC
+component biases the destination. It is not exact: while Fold or rotation move
+quickly, the mean still drifts.
+
+Normalization brings X, Y and Z to the same level no matter how far the figure
+reaches along each axis. Only the level changes; the waveform and its harmonics
+stay as they are. With DC removed, an asymmetric waveform can reach a
+little beyond 5 V on one side.
+
+The CMP, AND and XOR settings of Third Wave already produce fixed ±5 V levels
+and are left alone.
 
 ## Patches and presets
 
