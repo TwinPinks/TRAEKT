@@ -102,7 +102,7 @@ accepts up to **±10 V**; anything beyond that is limited.
 |---|---|
 | **TM** | Timbre modulation, as on Buchla oscillators: the MOD signal drives a wavefolder on that point’s outputs. The figure itself is not changed. At 100% depth, +5 V folds the signal up to five times; −5 V inverts it and folds it up to three times. |
 | **FM** | Linear through-zero frequency modulation. At 100% depth, ±5 V produces a deviation of ±10 times the point’s base frequency. |
-| **XM** | Ring modulation by the rectified MOD signal, with the carrier removed. The sidebands sit at even multiples of the modulator frequency, so XM is an octave higher and denser than RM. DEPTH crossfades from the unmodulated signal to the full effect. |
+| **XM** | Ring modulation by the rectified MOD signal, with the carrier removed. DEPTH crossfades from the unmodulated signal to the full effect. |
 | **RM** | Ring modulation. Crossfades from the unmodulated signal to multiplication by the bipolar MOD signal. At full depth, negative modulation reverses output polarity. |
 | **EM** | Even-harmonic modulation. DEPTH crossfades from the plain point to its even harmonics multiplied by the MOD signal. In between, positive MOD voltage strengthens the even harmonics and negative voltage weakens them, so a slow modulator sways the timbre; at full depth the result behaves like ring modulation of the even harmonics alone. |
 | **AM** | Crossfades from the unmodulated signal to multiplication by a unipolar version of the MOD signal. |
